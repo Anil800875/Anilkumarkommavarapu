@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil Kumar | SOC Analyst</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* MATRIX BACKGROUND */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+/* GLOW OVERLAY */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at top right, rgba(0,255,200,0.15), transparent 40%);
+z-index:-1;
+animation:moveGlow 10s infinite alternate;
+}
+@keyframes moveGlow{
+0%{transform:translate(0,0);}
+100%{transform:translate(-50px,50px);}
+}
+
+/* NAVBAR */
+nav{
+background:rgba(0,0,0,0.85);
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+backdrop-filter:blur(8px);
+}
+nav a{
+color:#00ffc8;
+margin:0 15px;
+text-decoration:none;
+font-weight:600;
+}
+nav a:hover{color:white;}
+
+/* HERO */
+header{
+text-align:center;
+padding:100px 20px;
+}
+header h1{
+font-family:'Orbitron',sans-serif;
+font-size:42px;
+color:#00ffc8;
+}
+header p{opacity:0.9;}
+
+/* SECTIONS */
+section{padding:60px 8%;}
+h2{color:#00ffc8;}
+
+/* CARD */
+.card{
+background:rgba(0,255,200,0.05);
+border:1px solid rgba(0,255,200,0.3);
+padding:25px;
+border-radius:15px;
+margin:20px 0;
+backdrop-filter:blur(6px);
+transition:0.3s;
+}
+.card:hover{
+box-shadow:0 0 20px #00ffc8;
+transform:translateY(-8px);
+}
+
+/* DASHBOARD GRID */
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+text-align:center;
+}
+.dashboard h3{
+font-size:32px;
+color:#00ffc8;
+}
+
+/* TOOLS GRID */
+.tool-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+.tool-card{
+padding:20px;
+border:1px solid #00ffc8;
+border-radius:12px;
+cursor:pointer;
+text-align:center;
+transition:0.3s;
+}
+.tool-card:hover{
+background:#00ffc8;
+color:black;
+}
+
+#tool-detail{display:none;animation:fadeIn 0.5s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* PULSE */
+.pulse{
+height:15px;width:15px;background:#00ffc8;border-radius:50%;
+display:inline-block;margin-right:10px;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(0,255,200,0.7);}
+70%{box-shadow:0 0 0 20px rgba(0,255,200,0);}
+100%{box-shadow:0 0 0 0 rgba(0,255,200,0);}
+}
+
+/* BUTTONS */
+.btn{
+display:inline-block;
+padding:10px 20px;
+background:#00ffc8;
+color:black;
+text-decoration:none;
+border-radius:6px;
+margin:8px;
+font-weight:bold;
+}
+.btn:hover{background:white;}
+
+footer{
+text-align:center;
+padding:20px;
+background:black;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+header h1{font-size:28px;}
+section{padding:40px 5%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+<a href="#about">About</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#tools">Tools</a>
+<a href="#knowledge">Knowledge</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<header>
+<h1>Anil Kumar</h1>
+<p>SOC Analyst | 2+ Years Experience | Cyber Security Professional</p>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+I specialize in real-time security monitoring, threat detection, log analysis,
+incident response, and containment. My role ensures that cyber threats are
+identified and mitigated before affecting business operations.
+</div>
+</section>
+
+<section id="dashboard">
+<h2>Live SOC Monitoring Dashboard</h2>
+<div class="card dashboard">
+<div><h3 id="alerts">0</h3>Security Alerts</div>
+<div><h3 id="incidents">0</h3>Incidents Investigated</div>
+<div><h3 id="blocked">0</h3>Threats Blocked</div>
+<div><h3 id="critical">0</h3>Critical Alerts</div>
+</div>
+</section>
+
+<section id="tools">
+<h2>Tools I Use (Click to Explore)</h2>
+<div class="tool-grid">
+<div class="tool-card" onclick="showTool('splunk')">Splunk</div>
+<div class="tool-card" onclick="showTool('qradar')">IBM QRadar</div>
+<div class="tool-card" onclick="showTool('defender')">Microsoft Defender</div>
+</div>
+<div id="tool-detail" class="card"></div>
+</section>
+
+<section id="knowledge">
+<h2>Threat Categories & Investigation Flow</h2>
+
+<div class="card">
+<p><span class="pulse"></span> Phishing Attacks</p>
+<p><span class="pulse"></span> Malware / Ransomware</p>
+<p><span class="pulse"></span> Brute Force Attempts</p>
+<p><span class="pulse"></span> Suspicious Endpoint Activity</p>
+</div>
+
+<div class="card">
+<b>Incident Response Lifecycle:</b><br><br>
+Detection → Analysis → Containment → Eradication → Recovery → Reporting
+</div>
+</section>
+
+<section id="contact">
+<h2>Connect With Me</h2>
+<a class="btn" href="mailto:kommavarapuanil321@gmail.com">Email</a>
+<a class="btn" href="tel:7672022056">Call</a>
+<a class="btn" href="https://www.linkedin.com/in/anil-kumar-kommavarapu-3808b5282" target="_blank">LinkedIn</a>
+<a class="btn" href="https://www.instagram.com/innocent__boy_anil" target="_blank">Instagram</a>
+</section>
+
+<footer>
+© 2026 Anil Kumar | SOC Analyst Professional
+</footer>
+
+<script>
+
+/* MATRIX EFFECT */
+var canvas=document.getElementById("matrix");
+var ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+var letters="01";
+letters=letters.split("");
+var fontSize=14;
+var columns=canvas.width/fontSize;
+var drops=[];
+for(var x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ffc8";
+ctx.font=fontSize+"px monospace";
+for(var i=0;i<drops.length;i++){
+var text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+drops[i]++;
+}}
+setInterval(draw,33);
+
+/* COUNTERS */
+function animateCounter(id,target){
+let count=0;
+let speed=target/100;
+let interval=setInterval(()=>{
+count+=speed;
+if(count>=target){count=target;clearInterval(interval);}
+document.getElementById(id).innerText=Math.floor(count);
+},20);
+}
+animateCounter("alerts",240);
+animateCounter("incidents",85);
+animateCounter("blocked",130);
+animateCounter("critical",15);
+
+/* TOOL DETAIL */
+function showTool(tool){
+let content="";
+if(tool==="splunk"){
+content="<h3>Splunk Usage</h3>I use Splunk for log monitoring, correlation searches, detecting brute-force attempts, and analyzing suspicious traffic patterns.";
+}
+if(tool==="qradar"){
+content="<h3>IBM QRadar Usage</h3>Used for offense monitoring, event correlation, network traffic analysis, and anomaly detection.";
+}
+if(tool==="defender"){
+content="<h3>Microsoft Defender Usage</h3>Used for endpoint threat detection, malware investigation, process analysis, and containment.";
+}
+document.getElementById("tool-detail").style.display="block";
+document.getElementById("tool-detail").innerHTML=content;
+}
+
+</script>
+
+</body>
+</html>
